@@ -8,6 +8,7 @@
 #include <QScopeGuard>
 #include <QFontMetrics>
 #include <QDebug>
+#include "SortProfiler.h"
 
 BubbleSort::BubbleSort(QObject *parent)
     : SortObject(parent)
@@ -40,11 +41,16 @@ void BubbleSort::sort(int count, int interval)
     auto guard = qScopeGuard([this]{
         setRunFlag(false);
         emit updateRequest();
+        if (profiler()) profiler()->stop();
     });
     Q_UNUSED(guard)
 
     stop();
     initArr(count);
+    if (profiler()) {
+        profiler()->start("BubbleSort");
+        profiler()->recordInitialArray(arr);
+    }
     setRunFlag(true);
 
     int len = arr.length();
@@ -52,6 +58,7 @@ void BubbleSort::sort(int count, int interval)
     {
         for (arrJ = 0; arrJ < len - 1 - arrI; arrJ++)
         {
+            if (profiler()) profiler()->incComparison();
             if (arr[arrJ] > arr[arrJ + 1]) {
                 animation.setDuration(interval * 3);
                 animation.start();
@@ -59,6 +66,7 @@ void BubbleSort::sort(int count, int interval)
                 loop.exec();
                 if (getRunFlag()) {
                     qSwap(arr[arrJ], arr[arrJ + 1]);
+                    if (profiler()) profiler()->incSwap();
                     swapFlag = false;
                 }
             } else {

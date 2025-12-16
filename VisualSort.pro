@@ -27,6 +27,7 @@ SOURCES += \
     ShellSort.cpp \
     SortFactory.cpp \
     SortObject.cpp \
+    SortProfiler.cpp \
     main.cpp
 
 # Default rules for deployment.
@@ -47,4 +48,5 @@ HEADERS += \
     SelectionSort.h \
     ShellSort.h \
     SortFactory.h \
-    SortObject.h
+    SortObject.h \
+    SortProfiler.h

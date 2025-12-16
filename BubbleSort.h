@@ -5,7 +5,6 @@
 #include <QVariantAnimation>
 
 //冒泡排序
-//龚建波 2022-2-3
 class BubbleSort : public SortObject
 {
     Q_OBJECT

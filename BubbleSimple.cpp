@@ -12,7 +12,7 @@
 BubbleSimple::BubbleSimple(QWidget *parent)
     : QWidget(parent)
 {
-    setWindowTitle("Simple Bubble Sort (by GongJianBo 1992)");
+    setWindowTitle("Simple Bubble Sort");
     resize(800, 600);
 
     //属性动画控制交换动画效果

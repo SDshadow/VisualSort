@@ -3,7 +3,6 @@
 #include <QPainter>
 
 //排序对象父类，提供公共接口给canvas
-//龚建波 2022-2-3
 class SortObject : public QObject
 {
     Q_OBJECT
@@ -22,6 +21,9 @@ public:
     bool getRunFlag() const;
     void setRunFlag(bool flag);
 
+    // 访问性能分析器
+    class SortProfiler *profiler() const;
+
 signals:
     void runFlagChanged(bool running);
     void updateRequest();
@@ -29,4 +31,6 @@ signals:
 private:
     //排序执行状态，=true则正在排序
     bool runFlag{false};
+    // performance profiler (owned)
+    SortProfiler *m_profiler{nullptr};
 };

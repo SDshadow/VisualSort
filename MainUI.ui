@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>783</width>
-    <height>484</height>
+    <width>876</width>
+    <height>532</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Visual Sort (by GongJianBo1992)</string>
+   <string>Visual Sort </string>
   </property>
   <property name="styleSheet">
    <string notr="true">/* 主体 */
@@ -243,7 +243,7 @@ border-color: rgb(255, 170, 128);
          <item>
           <widget class="QLabel" name="label_2">
            <property name="text">
-            <string>操作间隔：</string>
+            <string>操作间隔(ms)：</string>
            </property>
           </widget>
          </item>
@@ -265,7 +265,7 @@ border-color: rgb(255, 170, 128);
        <item>
         <spacer name="verticalSpacer">
          <property name="orientation">
-          <enum>Qt::Vertical</enum>
+          <enum>Qt::Orientation::Vertical</enum>
          </property>
          <property name="sizeHint" stdset="0">
           <size>
@@ -278,6 +278,13 @@ border-color: rgb(255, 170, 128);
        <item>
         <layout class="QHBoxLayout" name="horizontalLayout">
          <item>
+          <widget class="QPushButton" name="btnStop">
+           <property name="text">
+            <string>结束</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QPushButton" name="btnSort">
            <property name="text">
             <string>排序</string>
@@ -285,9 +292,16 @@ border-color: rgb(255, 170, 128);
           </widget>
          </item>
          <item>
+          <widget class="QPushButton" name="btnProfile">
+           <property name="text">
+            <string>分析</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <spacer name="horizontalSpacer">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -296,13 +310,6 @@ border-color: rgb(255, 170, 128);
             </size>
            </property>
           </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="btnStop">
-           <property name="text">
-            <string>结束</string>
-           </property>
-          </widget>
          </item>
         </layout>
        </item>
@@ -316,8 +323,8 @@ border-color: rgb(255, 170, 128);
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>783</width>
-     <height>22</height>
+     <width>876</width>
+     <height>21</height>
     </rect>
    </property>
   </widget>

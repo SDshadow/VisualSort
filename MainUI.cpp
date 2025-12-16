@@ -40,6 +40,11 @@ void MainUI::init()
         ui->canvas->stop();
     });
 
+    //点击开始分析
+    connect(ui->btnProfile,&QPushButton::clicked,this,[this]{
+
+    });
+
     //排序状态，排序时不能修改参数
     connect(ui->canvas, &MainCanvas::runFlagChanged,
             this, [this](bool running){
