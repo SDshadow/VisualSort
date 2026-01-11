@@ -1,6 +1,7 @@
 QT += core
 QT += gui
 QT += widgets
+QT += concurrent
 
 CONFIG += c++11
 CONFIG += utf8_source
@@ -17,6 +18,7 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    AnalyzeUI.cpp \
     BubbleSimple.cpp \
     BubbleSort.cpp \
     InsertionSort.cpp \
@@ -27,8 +29,15 @@ SOURCES += \
     ShellSort.cpp \
     SortFactory.cpp \
     SortObject.cpp \
-    SortProfiler.cpp \
-    main.cpp
+    main.cpp \
+    SortAlgorithmBase.cpp \
+    BubbleSortAlgorithm.cpp \
+    SelectionSortAlgorithm.cpp \
+    InsertionSortAlgorithm.cpp \
+    QuickSortAlgorithm.cpp \
+    ShellSortAlgorithm.cpp \
+    SortAnalyzer.cpp \
+    AnalysisDialog.cpp
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -36,9 +45,11 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 FORMS += \
+    AnalyzeUI.ui \
     MainUI.ui
 
 HEADERS += \
+    AnalyzeUI.h \
     BubbleSimple.h \
     BubbleSort.h \
     InsertionSort.h \
@@ -49,4 +60,11 @@ HEADERS += \
     ShellSort.h \
     SortFactory.h \
     SortObject.h \
-    SortProfiler.h
+    SortAlgorithmBase.h \
+    BubbleSortAlgorithm.h \
+    SelectionSortAlgorithm.h \
+    InsertionSortAlgorithm.h \
+    QuickSortAlgorithm.h \
+    ShellSortAlgorithm.h \
+    SortAnalyzer.h \
+    AnalysisDialog.h \

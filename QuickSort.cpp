@@ -8,7 +8,6 @@
 #include <QScopeGuard>
 #include <QFontMetrics>
 #include <QDebug>
-#include "SortProfiler.h"
 
 QuickSort::QuickSort(QObject *parent)
     : SortObject(parent)
@@ -58,16 +57,11 @@ void QuickSort::sort(int count, int interval)
     auto guard = qScopeGuard([this]{
         setRunFlag(false);
         emit updateRequest();
-        if (profiler()) profiler()->stop();
     });
     Q_UNUSED(guard)
 
     stop();
     initArr(count);
-    if (profiler()) {
-        profiler()->start("QuickSort");
-        profiler()->recordInitialArray(arr);
-    }
     setRunFlag(true);
 
     this->interval = interval;
@@ -217,7 +211,6 @@ void QuickSort::doSort(int low, int high)
     {
         //end从后往前找一个比key小的
         while (curBegin < curEnd && arr[curEnd] >= posValue) {
-            if (profiler()) profiler()->incComparison();
             wait(interval);
             curEnd--;
             if (!getRunFlag()) {
@@ -234,7 +227,6 @@ void QuickSort::doSort(int low, int high)
         }
         //begin从前往后找一个比key大的
         while (curBegin < curEnd && arr[curBegin] <= posValue) {
-            if (profiler()) profiler()->incComparison();
             wait(interval);
             curBegin++;
             if (!getRunFlag()) {
@@ -284,7 +276,6 @@ void QuickSort::change(int from, int to)
     if (getRunFlag()) {
         posIndex = from;
         arr[to] = arr[from];
-        if (profiler()) profiler()->incSwap();
         swapFlag = false;
     }
 }

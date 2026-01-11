@@ -2,6 +2,7 @@
 #include "ui_MainUI.h"
 #include "SortFactory.h"
 #include "SortObject.h"
+#include "AnalysisDialog.h"
 
 #include <QListView>
 
@@ -42,6 +43,11 @@ void MainUI::init()
 
     //点击开始分析
     connect(ui->btnProfile,&QPushButton::clicked,this,[this]{
+        AnalysisDialog dlg(this);
+        dlg.exec();
+    });
+
+   connect(ui->btnProfile,&QPushButton::clicked,this,[this]{
 
     });
 

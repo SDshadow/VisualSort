@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>876</width>
-    <height>532</height>
+    <width>890</width>
+    <height>613</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -319,11 +319,14 @@ border-color: rgb(255, 170, 128);
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
+   <property name="enabled">
+    <bool>true</bool>
+   </property>
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>876</width>
+     <width>890</width>
      <height>21</height>
     </rect>
    </property>
